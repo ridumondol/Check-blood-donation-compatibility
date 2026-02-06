@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>রক্তের গ্রুপ Compatibility চেকার 🩸</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #f0f4f8, #d9e2ec);
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      color: #c0392b;
+      margin-bottom: 10px;
+    }
+    .emoji {
+      font-size: 2.5rem;
+      margin: 10px 0;
+    }
+    input, button {
+      padding: 12px;
+      font-size: 1.1rem;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 2px solid #e74c3c;
+      width: 80%;
+      max-width: 300px;
+    }
+    button {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #c0392b;
+    }
+    #result {
+      margin-top: 25px;
+      padding: 20px;
+      background: #fff5f5;
+      border-radius: 10px;
+      border: 1px solid #ffcccc;
+      display: none;
+    }
+    .give, .take {
+      margin: 15px 0;
+      font-size: 1.1rem;
+    }
+    .give strong { color: #27ae60; }
+    .take strong  { color: #e67e22; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>রক্ত দানের Compatibility চেক করুন 🩸</h1>
+    <div class="emoji"></div>
+
+    <input type="text" id="bloodGroup" placeholder="আপনার রক্তের গ্রুপ লিখুন (যেমন: O+, A-, AB+)" />
+    <br>
+    <button onclick="checkBlood()">চেক করুন</button>
+
+    <div id="result">
+      <h2 id="heading"></h2>
+      <div class="give">
+        <strong>আপনি যাদের রক্ত দিতে পারবেন:</strong><br>
+        <span id="canGive"></span>
+      </div>
+      <div class="take">
+        <strong>আপনি যাদের থেকে রক্ত নিতে পারবেন:</strong><br>
+        <span id="canTake"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ডাটা (তোমার দেওয়া অবজেক্ট দুটো)
+    const canGive = {
+      "O−": "O−, O+, A−, A+, B−, B+, AB−, AB+",
+      "O-": "O−, O+, A−, A+, B−, B+, AB−, AB+",
+      "O+": "O+, A+, B+, AB+",
+      "A−": "A−, A+, AB−, AB+",
+      "A-": "A−, A+, AB−, AB+",
+      "A+": "A+, AB+",
+      "B−": "B−, B+, AB−, AB+",
+      "B-": "B−, B+, AB−, AB+",
+      "B+": "B+, AB+",
+      "AB−": "AB−, AB+",
+      "AB-": "AB−, AB+",
+      "AB+": "AB+"
+    };
+
+    const canReceive = {
+      "O−": "O−",
+      "O-": "O−",
+      "O+": "O+, O−",
+      "A−": "A−, O−",
+      "A-": "A−, O−",
+      "A+": "A+, A−, O+, O−",
+      "B−": "B−, O−",
+      "B-": "B−, O−",
+      "B+": "B+, B−, O+, O−",
+      "AB−": "AB−, A−, B−, O−",
+      "AB-": "AB−, A−, B−, O−",
+      "AB+": "AB+, AB−, A+, A−, B+, B−, O+, O−"
+    };
+
+    function checkBlood() {
+      let input = document.getElementById("bloodGroup").value.trim().toUpperCase();
+      
+      // ছোট-বড় হাতের সমস্যা এড়াতে normalize
+      if (input.includes("O-")) input = "O-";
+      if (input.includes("A-")) input = "A-";
+      if (input.includes("B-")) input = "B-";
+      if (input.includes("AB-")) input = "AB-";
+
+      const resultDiv = document.getElementById("result");
+      const heading = document.getElementById("heading");
+      const giveSpan = document.getElementById("canGive");
+      const takeSpan = document.getElementById("canTake");
+
+      if (!input || (!canGive[input] && !canReceive[input])) {
+        heading.textContent = "দুঃখিত! 😔";
+        giveSpan.textContent = "সঠিক রক্তের গ্রুপ লিখুন (যেমন: O+, A-, AB+ ইত্যাদি)";
+        takeSpan.textContent = "";
+        resultDiv.style.display = "block";
+        return;
+      }
+
+      heading.textContent = `আপনার রক্তের গ্রুপ: ${input}`;
+      giveSpan.textContent = canGive[input] || "জানা যায়নি";
+      takeSpan.textContent = canReceive[input] || "জানা যায়নি";
+
+      resultDiv.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
