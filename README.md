@@ -10,7 +10,7 @@ This project helps users quickly understand **which blood groups they can donate
 
 ## 📸 Project Screenshot
 
-![Blood Donation Compatibility Checker](./screenshot.png)
+![Blood Donation Compatibility Checker](./blood-donation.png)
 
 > Add your full webpage screenshot to the repository as `screenshot.png`.
 
